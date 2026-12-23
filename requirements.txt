@@ -11,5 +11,9 @@ readability-lxml
 trafilatura
 requests
 lxml
+readability-lxml 
+playwright 
+pymupdf
 
 python-dotenv
+rich

@@ -51,3 +51,30 @@ writer_prompt = ChatPromptTemplate.from_message([
 ])
 
 writer_chain = writer_prompt | llm | StrOutputParser()
+
+# critic chain
+critic_prompt = ChatPromptTemplate.from_messages([
+    ("system", "You are a sharp and constructive research critic, Be honest and specific"),
+    ("humen", """
+        Review the research report below and evaluate it strictly.
+        
+        Report:
+        {report}
+        
+        Respond in this exact format
+        Score: x/10
+        
+        Strength
+        - ...
+        - ...
+        
+        Areas to improve:
+        - ...
+        - ...
+        
+        One line verdict:
+        ...
+     
+     """)
+])
+critic_chain = critic_prompt | llm | StrOutputParser()
